@@ -17,8 +17,13 @@
     border-radius: 50%;
     opacity: 0.3;
     cursor: pointer;
+    transition: opacity 0.4s;
 }
 
 .light.active {
     opacity: 1;
+}
+
+.light:disabled {
+    cursor: default;
 }

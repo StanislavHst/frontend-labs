@@ -1,4 +1,4 @@
-export default function Light({ color, active, onSelect }) {
+export default function Light({ color, active, onSelect, disabled }) {
     return (
         <button
             type="button"
@@ -6,6 +6,7 @@ export default function Light({ color, active, onSelect }) {
             style={{ backgroundColor: color }}
             aria-label={color}
             aria-pressed={active}
+            disabled={disabled}
             onClick={() => onSelect(color)}
         />
     );
