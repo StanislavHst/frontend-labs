@@ -1,8 +1,18 @@
+body {
+    margin: 24px;
+    font-family: Arial, sans-serif;
+}
+
+nav a {
+    margin-right: 8px;
+}
+
 .traffic-lights {
     display: flex;
     width: fit-content;
     gap: 10px;
     padding: 10px;
+    margin-bottom: 12px;
     background: black;
 }
 
@@ -17,7 +27,7 @@
     border-radius: 50%;
     opacity: 0.3;
     cursor: pointer;
-    transition: opacity 0.4s;
+    transition: opacity 1s;
 }
 
 .light.active {

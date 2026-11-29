@@ -1,5 +1,19 @@
-import TrafficLights from './TrafficLights.jsx';
+import { Route, Routes } from 'react-router';
+import AppLayout from './layout/AppLayout.jsx';
+import HomePage from './pages/HomePage.jsx';
+import TrafficLightPage from './pages/TrafficLightPage.jsx';
+import StatsPage from './pages/StatsPage.jsx';
+import NotFoundPage from './pages/NotFoundPage.jsx';
 
 export default function App() {
-    return <TrafficLights orientation="vertical" />;
+    return (
+        <Routes>
+            <Route element={<AppLayout />}>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/traffic-light" element={<TrafficLightPage />} />
+                <Route path="/stats" element={<StatsPage />} />
+                <Route path="*" element={<NotFoundPage />} />
+            </Route>
+        </Routes>
+    );
 }
