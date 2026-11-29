@@ -78,6 +78,10 @@ nav a.active, nav a:hover { color: white; background: #ffffff16; }
 
 .light.active { opacity: 1; transform: scale(1.06); box-shadow: 0 0 24px currentColor, inset 0 2px 7px #ffffff70; }
 .light:disabled { cursor: default; }
+.save-panel { margin-top: 20px; }
+.request-message { margin: 12px auto; }
+.request-message.error { color: #ff9eaa; }
+.request-message.success { color: #8ee6b0; }
 
 .light-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 button {
