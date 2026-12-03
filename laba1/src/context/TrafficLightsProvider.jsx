@@ -6,7 +6,9 @@ const cycle = ['red', 'yellow', 'green', 'yellow'];
 export function TrafficLightsProvider({ children }) {
     const [phaseIndex, setPhaseIndex] = useState(0);
     const [counts, setCounts] = useState({ red: 0, yellow: 0, green: 0 });
-    const [orientation, setOrientation] = useState('vertical');
+    const [orientation, setOrientation] = useState(() =>
+        Math.random() < 0.5 ? 'vertical' : 'horizontal'
+    );
     const [isAutomatic, setIsAutomatic] = useState(false);
     const currentSignal = cycle[phaseIndex];
     const totalClicks = counts.red + counts.yellow + counts.green;
