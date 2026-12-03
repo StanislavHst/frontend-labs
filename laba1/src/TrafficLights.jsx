@@ -3,7 +3,7 @@ import Light from './Light.jsx';
 const names = { red: 'червоний', yellow: 'жовтий', green: 'зелений' };
 
 export default function TrafficLights({
-    currentSignal, orientation, isAutomatic, selectSignal, toggleOrientation, setIsAutomatic
+    currentSignal, orientation, isAutomatic, selectSignal, toggleOrientation, setIsAutomatic, readOnly = false
 }) {
     return (
         <div className="flex flex-col items-center gap-5">
@@ -15,7 +15,7 @@ export default function TrafficLights({
                             color={color}
                             active={currentSignal === color}
                             onSelect={selectSignal}
-                            disabled={isAutomatic}
+                            disabled={readOnly || isAutomatic}
                         />
                     ))}
                 </div>
@@ -23,7 +23,7 @@ export default function TrafficLights({
             <p className="text-center font-medium" role="status">
                 Активний сигнал: <span className="badge badge-primary">{names[currentSignal]}</span>
             </p>
-            <div className="flex flex-wrap justify-center gap-2">
+            {!readOnly && <div className="flex flex-wrap justify-center gap-2">
                 <button className="btn btn-primary" type="button" onClick={() => setIsAutomatic(true)} disabled={isAutomatic}>
                     Запустити
                 </button>
@@ -33,10 +33,10 @@ export default function TrafficLights({
                 <button className="btn btn-outline" type="button" onClick={toggleOrientation}>
                     Змінити орієнтацію
                 </button>
-            </div>
-            <p className="text-center text-sm text-base-content/70">
+            </div>}
+            {!readOnly && <p className="text-center text-sm text-base-content/70">
                 {isAutomatic ? 'Автоматичний режим працює. Ручне керування недоступне.' : 'Автоматичний режим зупинено.'}
-            </p>
+            </p>}
         </div>
     );
 }

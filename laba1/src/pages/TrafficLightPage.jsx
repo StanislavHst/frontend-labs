@@ -1,21 +1,23 @@
 import TrafficLights from '../TrafficLights.jsx';
 import { useTrafficLights } from '../context/useTrafficLights.jsx';
+import { Link } from 'react-router';
 
-export default function TrafficLightPage() {
+export default function TrafficLightPage({ canControl = false }) {
     const lights = useTrafficLights();
 
     return (
-        <div className="grid gap-5 lg:grid-cols-2">
+        <div className={canControl ? 'grid gap-5 lg:grid-cols-2' : 'mx-auto grid max-w-xl gap-5'}>
             <section className="card min-w-0 bg-base-100 shadow-sm">
                 <div className="card-body items-center">
-                    <h1 className="card-title text-2xl">Керування світлофором</h1>
-                    <p className="text-center text-base-content/70">Натисни на лампу або запусти автоматичну зміну сигналів.</p>
-                    <TrafficLights {...lights} />
+                    <h1 className="card-title text-2xl">{canControl ? 'Керування світлофором' : 'Світлофор'}</h1>
+                    {canControl && <p className="text-center text-base-content/70">Натисни на лампу або запусти автоматичну зміну сигналів.</p>}
+                    <TrafficLights {...lights} readOnly={!canControl} />
+                    {!canControl && <Link className="btn btn-primary" to="/control">Перейти до керування</Link>}
                 </div>
             </section>
             <section className="card min-w-0 bg-base-100 shadow-sm">
                 <div className="card-body gap-4">
-                    <h2 className="card-title">Збереження</h2>
+                    <h2 className="card-title">{canControl ? 'Збереження' : 'Дані сервера'}</h2>
                     {lights.loadStatus === 'loading' && (
                         <div className="alert alert-info" role="status">
                             <span className="loading loading-spinner loading-sm" aria-hidden="true" />
@@ -33,7 +35,10 @@ export default function TrafficLightPage() {
                             </button>
                         </div>
                     )}
-                    <div>
+                    {!canControl && lights.loadStatus === 'success' && (
+                        <p>Збережений сигнал: {lights.serverTrafficLights.find(item => item.id === 'main')?.currentSignal}.</p>
+                    )}
+                    {canControl && <div>
                         <button
                             className="btn btn-outline"
                             type="button"
@@ -58,7 +63,7 @@ export default function TrafficLightPage() {
                                 Збереження не підтверджено: {lights.saveError}
                             </div>
                         )}
-                    </div>
+                    </div>}
                 </div>
             </section>
         </div>
