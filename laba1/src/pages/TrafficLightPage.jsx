@@ -50,7 +50,7 @@ export default function TrafficLightPage() {
                         )}
                         {lights.saveStatus === 'success' && (
                             <div className="alert alert-success mt-3" role="status">
-                                <span>Поточний сигнал збережено на сервері.</span>
+                                <span>На сервері збережено: {lights.serverTrafficLights.find(item => item.id === 'main')?.currentSignal}.</span>
                             </div>
                         )}
                         {lights.saveStatus === 'error' && (
