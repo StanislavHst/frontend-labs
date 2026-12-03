@@ -5,36 +5,63 @@ export default function TrafficLightPage() {
     const lights = useTrafficLights();
 
     return (
-        <main className="page traffic-page">
-            <p className="eyebrow">ІНТЕРАКТИВНИЙ РЕЖИМ</p>
-            <h2>Керування світлофором</h2>
-            <p className="page-hint">Натисни на лампу або запусти автоматичну зміну сигналів.</p>
-            {lights.loadStatus === 'loading' && <p>Завантаження даних світлофора…</p>}
-            {lights.loadStatus === 'error' && (
-                <div className="request-message error">
-                    <p>Не вдалося завантажити збережений стан: {lights.loadError}</p>
-                    <button type="button" onClick={lights.reloadTrafficLights}>Повторити</button>
+        <div className="grid gap-5 lg:grid-cols-2">
+            <section className="card min-w-0 bg-base-100 shadow-sm">
+                <div className="card-body items-center">
+                    <h1 className="card-title text-2xl">Керування світлофором</h1>
+                    <p className="text-center text-base-content/70">Натисни на лампу або запусти автоматичну зміну сигналів.</p>
+                    <TrafficLights {...lights} />
                 </div>
-            )}
-            <TrafficLights {...lights} />
-            <section className="save-panel">
-                <button
-                    type="button"
-                    onClick={lights.saveCurrentSignal}
-                    disabled={lights.saveStatus === 'loading' || lights.loadStatus !== 'success'}
-                >
-                    {lights.saveStatus === 'loading' ? 'Збереження…' : 'Зберегти поточний сигнал'}
-                </button>
-                {lights.saveStatus === 'success' && (
-                    <p className="request-message success">
-                        Сервер зберіг сигнал: {lights.serverTrafficLights.find(item => item.id === 'main')?.currentSignal}.
-                    </p>
-                )}
-                {lights.saveStatus === 'error' && (
-                    <p className="request-message error">Збереження не підтверджено: {lights.saveError}</p>
-                )}
             </section>
-        </main>
+            <section className="card min-w-0 bg-base-100 shadow-sm">
+                <div className="card-body gap-4">
+                    <h2 className="card-title">Збереження</h2>
+                    {lights.loadStatus === 'loading' && (
+                        <div className="alert alert-info" role="status">
+                            <span className="loading loading-spinner loading-sm" aria-hidden="true" />
+                            <span>Завантаження даних світлофора…</span>
+                        </div>
+                    )}
+                    {lights.loadStatus === 'error' && (
+                        <div className="alert alert-error" role="alert">
+                            <div className="min-w-0 flex-1">
+                                <p className="font-semibold">Не вдалося завантажити збережений стан.</p>
+                                <p className="break-words text-sm">{lights.loadError}</p>
+                            </div>
+                            <button className="btn btn-sm" type="button" onClick={lights.reloadTrafficLights}>
+                                Повторити
+                            </button>
+                        </div>
+                    )}
+                    <div>
+                        <button
+                            className="btn btn-outline"
+                            type="button"
+                            onClick={lights.saveCurrentSignal}
+                            disabled={lights.saveStatus === 'loading' || lights.loadStatus !== 'success'}
+                            aria-busy={lights.saveStatus === 'loading'}
+                        >
+                            {lights.saveStatus === 'loading' ? 'Збереження…' : 'Зберегти поточний сигнал'}
+                        </button>
+                        {lights.loadStatus !== 'success' && (
+                            <p className="mt-2 text-sm text-base-content/70">
+                                Збереження доступне після завантаження даних.
+                            </p>
+                        )}
+                        {lights.saveStatus === 'success' && (
+                            <div className="alert alert-success mt-3" role="status">
+                                <span>Поточний сигнал збережено на сервері.</span>
+                            </div>
+                        )}
+                        {lights.saveStatus === 'error' && (
+                            <div className="alert alert-error mt-3" role="alert">
+                                Збереження не підтверджено: {lights.saveError}
+                            </div>
+                        )}
+                    </div>
+                </div>
+            </section>
+        </div>
     );
 }
 
