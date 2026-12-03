@@ -11,12 +11,15 @@ export function TrafficLightsProvider({ children }) {
         Math.random() < 0.5 ? 'vertical' : 'horizontal'
     );
     const [isAutomatic, setIsAutomatic] = useState(false);
+    const [f1Signal, setF1Signal] = useState('stop');
     const [serverTrafficLights, setServerTrafficLights] = useState([]);
     const [loadStatus, setLoadStatus] = useState('loading');
     const [loadError, setLoadError] = useState('');
     const [saveStatus, setSaveStatus] = useState('idle');
     const [saveError, setSaveError] = useState('');
     const currentSignal = cycle[phaseIndex];
+    const f1Blocked = currentSignal === 'green';
+    const currentF1Signal = f1Blocked ? 'stop' : f1Signal;
     const totalClicks = counts.red + counts.yellow + counts.green;
 
     const reloadTrafficLights = useCallback(async () => {
@@ -67,6 +70,19 @@ export function TrafficLightsProvider({ children }) {
         return () => clearInterval(timerId);
     }, [isAutomatic]);
 
+    useEffect(() => {
+        const timerId = setInterval(() => {
+            setF1Signal(previous => previous === 'stop' ? 'start' : 'stop');
+        }, 10000);
+        return () => clearInterval(timerId);
+    }, []);
+
+    function toggleF1Signal() {
+        if (!f1Blocked) {
+            setF1Signal(previous => previous === 'stop' ? 'start' : 'stop');
+        }
+    }
+
     function selectSignal(color) {
         setPhaseIndex(cycle.indexOf(color));
         setCounts(previous => ({ ...previous, [color]: previous[color] + 1 }));
@@ -81,7 +97,8 @@ export function TrafficLightsProvider({ children }) {
             currentSignal, counts, totalClicks, orientation, isAutomatic,
             selectSignal, toggleOrientation, setIsAutomatic,
             serverTrafficLights, loadStatus, loadError, reloadTrafficLights,
-            saveStatus, saveError, saveCurrentSignal
+            saveStatus, saveError, saveCurrentSignal,
+            currentF1Signal, f1Blocked, toggleF1Signal
         }}>
             {children}
         </TrafficLightsContext.Provider>

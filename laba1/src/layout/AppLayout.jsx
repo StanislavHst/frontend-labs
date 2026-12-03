@@ -27,6 +27,9 @@ export default function AppLayout() {
                                 <NavLink to="/control" className={({ isActive }) => `btn btn-sm btn-ghost ${isActive ? 'btn-active' : ''}`}>
                                     Керування
                                 </NavLink>
+                                <NavLink to="/f1-traffic-light" className={({ isActive }) => `btn btn-sm btn-ghost ${isActive ? 'btn-active' : ''}`}>
+                                    Світлофор F1
+                                </NavLink>
                                 <span className="self-center px-1 text-sm">{user.name}</span>
                                 <button className="btn btn-sm btn-outline" type="button" onClick={handleLogout}>Вийти</button>
                             </>

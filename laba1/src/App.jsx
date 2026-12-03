@@ -7,6 +7,7 @@ import NotFoundPage from './pages/NotFoundPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import ControlPage from './pages/ControlPage.jsx';
 import RequireAuth from './auth/RequireAuth.jsx';
+import F1TrafficLightPage from './pages/F1TrafficLightPage.jsx';
 
 export default function App() {
     return (
@@ -18,6 +19,7 @@ export default function App() {
                 <Route path="/stats" element={<StatsPage />} />
                 <Route element={<RequireAuth />}>
                     <Route path="/control" element={<ControlPage />} />
+                    <Route path="/f1-traffic-light" element={<F1TrafficLightPage />} />
                 </Route>
                 <Route path="*" element={<NotFoundPage />} />
             </Route>
